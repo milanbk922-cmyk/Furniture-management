@@ -28,6 +28,48 @@
     <script>
     const selectedDate = "{{ selected_date|date:'Y-m-d' }}";
     </script>
+    <script>
+        const searchInput = document.getElementById("employeeSearch");
+
+        searchInput.addEventListener("input", function () {
+
+            const searchValue = this.value.toLowerCase();
+
+            document.querySelectorAll(".employee, .emp-attendance, .employee_card ").forEach(employee => {
+
+                const employeeName = employee
+                    .querySelector(".employee-info h3, .emp-name, .employee_avatar")
+                    .textContent.toLowerCase();
+
+                employee.style.display = employeeName.includes(searchValue)
+                    ? "flex"
+                    : "none";
+
+            });
+
+        });
+    </script>
+    <script>
+        const ordersearch = document.getElementById("orderSearch");
+
+        ordersearch.addEventListener("input", function () {
+
+            const orderitems = this.value.toLowerCase();
+
+            document.querySelectorAll(".order_card").forEach(order => {
+
+                const orderName = order
+                    .querySelector(".order_name")
+                    .textContent.toLowerCase();
+
+                order.style.display = orderName.includes(orderitems)
+                    ? "flex"
+                    : "none";
+
+            });
+
+        });
+    </script>
     <script src="{%static 'js/attendance.js'%}"></script>
     <script src="{%static 'js/salary_detail.js'%}"></script>
 </body>

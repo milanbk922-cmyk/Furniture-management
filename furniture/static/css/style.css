@@ -182,8 +182,10 @@ button[name="edit_employee"]{
 }    
 .employee_avatar{
     width: 98%;
+    height:100%;
     padding-left: 5px;
     padding-right: 5px;
+    padding-top:10px;
     font-size: 20px;
 }
 
@@ -210,8 +212,10 @@ button[name="edit_employee"]{
 }    
 .order_name{
     width: 98%;
+    height:100%;
     padding-left: 5px;
     padding-right: 5px;
+    padding-top: 10px;
     font-size: 20px;
 }
 .price{

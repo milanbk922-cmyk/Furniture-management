@@ -21,18 +21,19 @@
 {%endblock%}
 {%block content%}
     <div class = "search_box">
-        <input type="text" placeholder="Search Orders...">
+        <input type="text" id="orderSearch" placeholder="Search Orders...">
     </div>
     <div class = "order_list">
         {% for order in orders%}
-        <a href="{%url 'order_detail' order.pk%}" class="section">
         <div class = "order_card">
+            <a href="{%url 'order_detail' order.pk%}" class="section">
             <div class = "order_name">
                 {{order.customer_name}}<br>
                 <p style="font-size:14px">{{order.order_name}}</p>
             </div>
+            </a>
         </div>
-         </a><br>
+        <br>
         {%empty%}
         No orders found
         {%endfor%}

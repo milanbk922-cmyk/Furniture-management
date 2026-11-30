@@ -22,12 +22,12 @@
 {%endblock%}
 {%block content%}
     <div class = "search_box">
-        <input type="text" placeholder="Search Employees...">
+        <input type="text" id="employeeSearch" placeholder="Search Employees...">
     </div>
     <div class = "employee_list">
         {% for employee in employees%}
-        <a href="{%url 'employee_detail' employee.pk%}" class="section">
         <div class = "employee_card">
+            <a href="{%url 'employee_detail' employee.pk%}" class="section">
             <div class = "employee_avatar">
                 {{ employee.name }}<br>
                 {%if employee.status%}
@@ -36,8 +36,9 @@
                 <span style="color:red; font-size:14px" ;>Inactive </span>
                 {%endif%}
             </div>
+            </a>
         </div>
-        </a><br>
+        <br>
         {%empty%}
         No employees found
         {%endfor%}
