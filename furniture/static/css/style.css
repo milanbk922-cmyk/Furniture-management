@@ -508,7 +508,7 @@ button[name="edit_employee"]{
 }
 
 /* Background overlay */
-.sidebar-overlay {
+.sidebarOverlay {
     position: fixed;
     inset: 0;
 
@@ -518,13 +518,15 @@ button[name="edit_employee"]{
 
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
 
-    transition: 0.3s ease;
 }
 
-.sidebar-overlay.active {
+.sidebarOverlay.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
 }
 /* Daily attendance */
 .attendance_nav {
