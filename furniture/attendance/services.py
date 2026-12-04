@@ -23,8 +23,8 @@ def calculate_employee_salary(employee, month, year):
 
     #Get attendace records for this employee and month
     attendance_records = Attendance.objects.filter(
-        emplyee= employee,
-        date_range= (start_date, end_date)
+        employee= employee,
+        date__range= (start_date, end_date)
     )
     attendance_data = attendance_records.aggregate(
         total_hours = Sum("status")
@@ -66,6 +66,7 @@ def calculate_employee_salary(employee, month, year):
             "gross_salary": gross_salary,
             "advance_amount": advance_amount,
             "payable_amount": payable_amount,
+            "payment_status": "pending",
         }
     )
 

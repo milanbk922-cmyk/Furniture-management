@@ -125,13 +125,14 @@ def monthly_salary_list(request):
     month = today.month
     year = today.year
 
-    if request.method== "POST":
+    if request.method == "POST" and request.POST.get("calculate_salary"):
         month = int(request.POST.get("month", today.month))
         year = int(request.POST.get("year", today.year))
         employees = Employee.objects.filter(status=True)
         for employee in employees:
             try:
-                calculate_employee_salary(employee, month, year)
+                salary = calculate_employee_salary(employee, month, year)
+                print("CREATED/UPDATED:", salary.employee.name, salary.payment_status)
             except ValidationError as error:
                 messages.error(
                     request,
@@ -155,6 +156,12 @@ def monthly_salary_list(request):
         year = year
     ).select_related("employee")
 
+    total_unpaid_salary = MonthlySalary.objects.filter(
+        payment_status="pending"
+    ).aggregate(
+        total=Sum("payable_amount")
+    )["total"] or Decimal("0.00")
+
     context = {
         "active_employees" : Employee.objects.filter(
             status=True
@@ -162,7 +169,8 @@ def monthly_salary_list(request):
         "salary_records":salary_records,
         "month":month,
         "year":year,
-        "employees":Employee.objects.filter(status=True)
+        "employees":Employee.objects.filter(status=True),
+        "total_unpaid_salary":total_unpaid_salary,
     }
     return render(request, 'attendances/monthlysalary.html', context)
 
