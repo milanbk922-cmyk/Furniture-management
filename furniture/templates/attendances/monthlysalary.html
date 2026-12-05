@@ -17,16 +17,6 @@
 {%block content%}
 <div class="monthly-card blue">
     <h4>Total Months Salary</h4>
-    <form method="POST" action="{%url 'monthly_salary_list' %}">
-    {% csrf_token %}
-
-    <input type="hidden" name="month" value="{{ month }}">
-    <input type="hidden" name="year" value="{{ year }}">
-
-    <button type="submit" name="calaculate_salary" value="1">
-        Calculate Monthly Salaries
-    </button>
-</form>
     <h3>Rs. {{total_unpaid_salary|nepali_comma}}</h3>
     <span>{{active_employees }} Employees</span>
 </div><br>
@@ -34,12 +24,12 @@
 <div class="stats-grid">
     <div class="monthly-card green">
         <div class="stat-paid">✓</div>
-        <h3>4</h3>
+        <h3>{{paid_employees}} </h3>
         <p> Paid Employees</p>
     </div>
     <div class="monthly-card purple">
         <div class="stat-paid">◷</div>
-        <h3>5</h3>
+        <h3>{{pending_payments}} </h3>
         <p>Pending Payments</p>
     </div>
 </div>

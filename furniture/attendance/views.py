@@ -7,7 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.views.decorators.http import require_POST
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
-from django.db.models import Count, Q, Sum
+from django.db.models import Count, Q, Sum, Exists, OuterRef
 
 from employees.models import Employee
 from .models import MonthlySalary
@@ -121,56 +121,68 @@ def save_employee_money(request):
 
 def monthly_salary_list(request):
     today = timezone.localdate()
-    #Default to hte current month
-    month = today.month
-    year = today.year
 
-    if request.method == "POST" and request.POST.get("calculate_salary"):
-        month = int(request.POST.get("month", today.month))
-        year = int(request.POST.get("year", today.year))
-        employees = Employee.objects.filter(status=True)
-        for employee in employees:
-            try:
-                salary = calculate_employee_salary(employee, month, year)
-                print("CREATED/UPDATED:", salary.employee.name, salary.payment_status)
-            except ValidationError as error:
-                messages.error(
-                    request,
-                    f"{employee.name}: {error}"
-                )
-        messages.success(
-            request,
-            "Monthly salary calculation have been processed."
-        )
+    # Salary records up to the current month
+    due_salaries = MonthlySalary.objects.filter(
+        Q(year__lt=today.year) |
+        Q(year=today.year, month__lte=today.month)
+    )
 
-        return redirect(
-            f"{request.path}?month={month}&year={year}" 
-        )
+    # Find employees who have at least one salary record
+    # and employees who still have an unpaid salary
+    employees_with_salary = due_salaries.filter(
+        employee_id=OuterRef("pk")
+    )
 
-    # Read selected month and year from the URL
-    month = int(request.GET.get("month", month))
-    year = int(request.GET.get("year", year))
+    employees_with_pending = due_salaries.filter(
+        employee_id=OuterRef("pk"),
+        payment_status="pending",
+        payable_amount__gt=0
+    )
+
+    # Count employees whose all recorded salaries are paid
+    paid_employees = Employee.objects.filter(
+        status=True
+    ).annotate(
+        has_salary=Exists(employees_with_salary),
+        has_pending=Exists(employees_with_pending)
+    ).filter(
+        has_salary=True,
+        has_pending=False
+    ).count()
+
+    # Count all pending salary payments
+    pending_payments = due_salaries.filter(
+        payment_status="pending",
+        payable_amount__gt=0
+    ).count()
+
+    month = int(request.GET.get("month", today.month))
+    year = int(request.GET.get("year", today.year))
 
     salary_records = MonthlySalary.objects.filter(
         month = month,
         year = year
     ).select_related("employee")
 
+    # total unpaid salary across All months and years
     total_unpaid_salary = MonthlySalary.objects.filter(
         payment_status="pending"
     ).aggregate(
         total=Sum("payable_amount")
     )["total"] or Decimal("0.00")
 
+    employees = Employee.objects.filter(status=True)
+
     context = {
-        "active_employees" : Employee.objects.filter(
-            status=True
-        ).count(),
+        "active_employees" : employees.count(),
         "salary_records":salary_records,
         "month":month,
         "year":year,
-        "employees":Employee.objects.filter(status=True),
+        "employees":employees,
         "total_unpaid_salary":total_unpaid_salary,
+        "paid_employees": paid_employees,
+        "pending_payments": pending_payments,
     }
     return render(request, 'attendances/monthlysalary.html', context)
 
@@ -227,12 +239,32 @@ def salary_detail(request,pk):
         rounding=ROUND_HALF_UP
     )
 
-    # Get the existing monthly salary record
-    salary_record = MonthlySalary.objects.filter(
+    # Automatically create a Pending salary record if it doesn't exist
+    salary_record, created = MonthlySalary.objects.get_or_create(
         employee=employee,
         month=month,
-        year=year
-    ).first()
+        year=year,
+        defaults={
+            "daily_salary": daily_salary,
+            "recorded_days": attendance_records.count(),
+            "total_hours": total_hours,
+            "gross_salary": gross_salary,
+            "advance_amount": advance_amount,
+            "payable_amount": payable_salary,
+            "payment_status": "pending",
+        }
+    )
+
+    # Update salary details if the record is still pending
+    if not created and salary_record.payment_status == "pending":
+        salary_record.daily_salary = daily_salary
+        salary_record.recorded_days = attendance_records.count()
+        salary_record.total_hours = total_hours
+        salary_record.gross_salary = gross_salary
+        salary_record.advance_amount = advance_amount
+        salary_record.payable_amount = payable_salary
+        salary_record.save()
+    
     # Handle payment submission
     if request.method =="POST" and request.POST.get("action") == "mark_paid":
         if salary_record and salary_record.payment_status =="paid":
@@ -255,6 +287,7 @@ def salary_detail(request,pk):
                         "gross_salary": gross_salary,
                         "advance_amount": advance_amount,
                         "payable_amount": payable_salary,
+                        "payment_status": "pending",
                     }
                 )
                 # Refresh and check the record before making it paid
