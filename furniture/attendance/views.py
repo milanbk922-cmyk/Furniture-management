@@ -172,7 +172,10 @@ def monthly_salary_list(request):
         total=Sum("payable_amount")
     )["total"] or Decimal("0.00")
 
-    employees = Employee.objects.filter(status=True)
+    employees = Employee.objects.filter(status=True).annotate(
+        has_salary=Exists(employees_with_salary),
+        has_pending=Exists(employees_with_pending)
+    )
 
     context = {
         "active_employees" : employees.count(),

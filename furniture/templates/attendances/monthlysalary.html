@@ -44,7 +44,11 @@
       <div class="employee-info">
         <h3>{{employee.name}}</h3>
       </div>
-      <span class="status paid">Paid</span>
+        {% if employee.has_pending %}
+            <span class="status pending">Pending</span>
+        {%elif employee.has_salary%}
+            <span class="status paid">Paid</span>
+        {% endif %}
       <div class="salary-arrow"><a href="{%url 'salary_detail' employee.pk%}">❯</a></div>
     </div>
     {%endfor%}
