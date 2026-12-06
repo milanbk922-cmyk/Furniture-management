@@ -9,7 +9,7 @@ def employee_list(request):
 def employee_create(request):
     form = EmployeeForm()
     if request.method == 'POST':
-        form = EmployeeForm(request.POST)
+        form = EmployeeForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
     return render(request, "employees/employee_form.html", {'form':form})

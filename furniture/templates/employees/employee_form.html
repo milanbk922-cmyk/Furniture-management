@@ -16,8 +16,20 @@
 {%endblock%}
 {%block content%}
 {% comment %} Employee Form {% endcomment %}
-<form method="POST" class="employee-form">
+<form method="POST" class="employee-form" enctype="multipart/form-data">
     {% csrf_token %}
+    <div class="profile-upload">
+        <label for="id_photo" class="avatar-label">
+            <div class="avatar-preview">
+                <img
+                    id="photo-preview"
+                    src="{%static 'images/default-avatar.png' %}"
+                    alt="Employee Photo" >
+                <span class="upload-icon">+</span>
+            </div>
+        </label>
+        {{form.photo}}
+    </div>
     {% comment %} Personal Information {% endcomment %}
     <section class= "form-section">
         <h2> Personal Information </h2>
@@ -52,9 +64,9 @@
             >
         </div>
     </section>
-    {% comment %} Employement Information {% endcomment %}
+    {% comment %} Employment Information {% endcomment %}
     <section class= "form-section">
-        <h2> Employement Information </h2>
+        <h2> Employment Information </h2>
         {% comment %} <div class="form-group">
             <label for="position">Position</label><br>
             <input
@@ -100,7 +112,18 @@
         </button>
     </div>
 </form>
+<script>
+const photoInput = document.getElementById("id_photo");
+const photoPreview = document.getElementById("photo-preview");
 
+photoInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        photoPreview.src = URL.createObjectURL(file);
+    }
+});
+</script>
 {%endblock%}
 {%block footer%}
 {%endblock%}

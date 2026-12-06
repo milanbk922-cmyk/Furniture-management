@@ -11,6 +11,7 @@ class EmployeeForm(forms.ModelForm):
             'salary',
             'joining_date',
             'status',
+            'photo',
         ]
         widgets={
             'joining_date':forms.DateInput(
