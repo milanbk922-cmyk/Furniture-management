@@ -1,4 +1,5 @@
 {%extends "base.html"%}
+{%load static%}
 {%load nepali_filters%}
 {%block navbar%}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -16,7 +17,19 @@
 
 {%block content%}
 <div class="emp-data">
-    <div class="profile-image"></div>
+    {% if employee.photo %}
+    <img
+        src="{{ employee.photo.url }}"
+        alt="{{ employee.name }}"
+        class="profile-image"
+    >
+    {% else %}
+        <img
+            src="{% static 'images/default-avatar.png' %}"
+            alt="Default avatar"
+            class="profile-image"
+        >
+    {% endif %}
     <div class="profile-info">
         <h3>{{employee.name}}  </h3>
         <p>{{employee.phone}}</p>
