@@ -28,7 +28,13 @@
                 <span class="upload-icon">+</span>
             </div>
         </label>
-        {{form.photo}}
+        <input
+            type="file"
+            name="photo"
+            id="id_photo"
+            accept="image/*"
+            hidden
+        >
     </div>
     {% comment %} Personal Information {% endcomment %}
     <section class= "form-section">
@@ -112,18 +118,7 @@
         </button>
     </div>
 </form>
-<script>
-const photoInput = document.getElementById("id_photo");
-const photoPreview = document.getElementById("photo-preview");
 
-photoInput.addEventListener("change", function() {
-    const file = this.files[0];
-
-    if (file) {
-        photoPreview.src = URL.createObjectURL(file);
-    }
-});
-</script>
 {%endblock%}
 {%block footer%}
 {%endblock%}

@@ -72,5 +72,17 @@
     </script>
     <script src="{%static 'js/attendance.js'%}"></script>
     <script src="{%static 'js/salary_detail.js'%}"></script>
+    <script>
+        const photoInput = document.getElementById("id_photo");
+        const photoPreview = document.getElementById("photo-preview");
+
+        photoInput.addEventListener("change", function() {
+            const file = this.files[0];
+
+            if (file) {
+                photoPreview.src = URL.createObjectURL(file);
+            }
+        });
+    </script>
 </body>
 </html>

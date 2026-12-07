@@ -17,7 +17,21 @@
 {%block content%}
 {% comment %} Employee Detail {% endcomment %}
 <div class="employee_profile">
-    <div class="pp">Image</div><br>
+    <div class="pp">
+        {% if employee.photo %}
+        <img
+            src="{{ employee.photo.url }}"
+            alt="{{ employee.name }}"
+            class="employee-profile-photo"
+        >
+    {% else %}
+        <img
+            src="{% static 'images/default-avatar.png' %}"
+            alt="Default avatar"
+            class="employee-profile-photo"
+        >
+    {% endif %}
+    </div>
     <div><strong>{{employee.name}}</strong></div>
     <div>{%if employee.status%}
     <span style="color:#0ce70c";><strong>Active </strong></span>
@@ -37,7 +51,7 @@
     {% comment %} <label for="position"><p><b>Positiion </b></p> </label>
     carpenter<br> {% endcomment %}
     <label for="salary"><p><b>Salary </b></p> </label>
-    Rs.{{employee.salary}}/day<br>
+    Rs.{{employee.salary}} / Day<br>
     <label for="joining-date"> <p><b>Joining Date </b></p> </label>
     {{employee.joining_date}}
 </section>

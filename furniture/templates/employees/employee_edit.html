@@ -16,8 +16,35 @@
 {%endblock%}
 {%block content%}
 {% comment %} Employee Form {% endcomment %}
-<form method="POST" class="employee-form">
+<form method="POST" class="employee-form" enctype="multipart/form-data">
     {% csrf_token %}
+    <div class="profile-upload">
+        <label for="id_photo" class="avatar-label">
+            <div class="avatar-preview">
+                {% if employee and employee.photo %}
+                <img
+                    id="photo-preview"
+                    src="{{ employee.photo.url }}"
+                    alt="Employee Photo"
+                >
+                {% else %}
+                <img
+                    id="photo-preview"
+                    src="{% static 'images/default-avatar.png' %}"
+                    alt="Default avatar"
+                >
+                {% endif %}
+                <span class="upload-icon">+</span>
+            </div>
+        </label>
+        <input
+            type="file"
+            name="photo"
+            id="id_photo"
+            accept="image/*"
+            hidden
+        >
+    </div>
     {% comment %} Personal Information {% endcomment %}
     <section class= "form-section">
         <h2> Personal Information </h2>
