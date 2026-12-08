@@ -17,10 +17,27 @@
 {%block content%}
 <section class="form-section">
     <label for="status"><p><b>ORDER STATUS </b></p></label>
-    <div class="ord_detail">
-        {{order.get_status_display}}
-    </div>
-    <label for="customer"><p><b>CUSTOMER</b></p></label>
+    <form method="POST" class="status-update-form">
+        {% csrf_token %}
+
+        <div class="ord_detail">
+            <select name="status" id="status" class="status-dropdown">
+
+                {% for value, label in status_choices %}
+                    <option value="{{ value }}"
+                        {% if order.status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" name="update_status" value="1">
+                Update
+            </button>
+        </div>
+    </form>
+    <label for="customer"><p><b>CUSTOMER DETAILS</b></p></label>
     <div class="ord_detail">
         {{order.customer_name}}<br>
          {{order.customer_phone}}<br>
@@ -28,11 +45,27 @@
     </div>
     <label for="detail"><p><b>ORDER DETAILS </b></p></label>
     <div class="ord_detail">
-        {{order.order_name}}<br>
-        Quantity            {{order.quantity}}<br>
-        Unit Price               Rs. {{order.unit_price}}<br>
-        Discount            Rs. {{order.discount}}<br>
-        Total               Rs. {{order.total_price}}
+        <h3>{{ order.order_name }}</h3>
+
+        <div class="detail-row">
+            <span>Quantity</span>
+            <span>{{ order.quantity }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Unit Price</span>
+            <span>Rs. {{ order.unit_price }}</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Discount</span>
+            <span>Rs. {{ order.discount }}</span>
+        </div>
+
+        <div class="detail-row total">
+            <span>Total</span>
+            <span>Rs. {{ order.total_price }}</span>
+        </div>
     </div>
     <label for="emp_assign"><p><b>ASSIGNED EMPLOYEE </b></p></label>
     <div class="ord_detail">
@@ -48,7 +81,11 @@
     </div>
     <label for="ord_date"><p><b>NOTES</b></p></label>
     <div class="ord_detail">
-       {{order.notes}}
+        {%if order.notes %}
+            {{order.notes}}
+        {%else%}
+            No Special requirements.
+        {%endif%}
     </div>
 </section>
 <button type="submit" name="edit_employee">

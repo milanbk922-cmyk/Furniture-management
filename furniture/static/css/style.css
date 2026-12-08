@@ -320,7 +320,59 @@ button[name="edit_employee"]{
     border-radius:8px;
     padding:8px 8px;
     padding-left:15px;
+    color:rgb(71, 71, 71);
 }
+.status-update-form .ord_detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dropdown {
+    flex: 1;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+}
+
+.status-update-form button {
+    padding: 11px 16px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.ord_detail h3 {
+    margin: 0 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 18px;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+    padding: 7px 0;
+    font-size: 14px;
+}
+
+.detail-row span:last-child {
+    text-align: right;
+}
+
+.total {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+    font-size: 16px;
+    font-weight: bold;
+    color:rgba(0, 0, 0, 0.667)
+}
+
 .edit_button{
     text-decoration:none;
     color:white;
