@@ -32,6 +32,7 @@ textarea {
     font-weight: bold;
 }
 .nav3 {
+    width:50px;
     background-color:#223754;
     color:white;
 }
@@ -149,6 +150,10 @@ main{
 .form-section{
     padding-left:5px;
     padding-right:5px;
+    border-bottom: 1px solid #ddd;
+}
+.form-section p{
+    color:rgb(86, 86, 86);
 }
 .form-group:last-child {
     margin-bottom: 0;

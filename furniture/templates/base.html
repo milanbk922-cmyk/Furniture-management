@@ -24,65 +24,67 @@
     {%block footer%}
     {%include 'includes/footer.html'%}
     {%endblock%}
-    <script src="{%static 'js/sidebar.js'%}"></script>
     <script>
     const selectedDate = "{{ selected_date|date:'Y-m-d' }}";
     </script>
     <script>
         const searchInput = document.getElementById("employeeSearch");
+        if (searchInput){
+            searchInput.addEventListener("input", function () {
 
-        searchInput.addEventListener("input", function () {
+                const searchValue = this.value.toLowerCase();
 
-            const searchValue = this.value.toLowerCase();
+                document.querySelectorAll(".employee, .emp-attendance, .employee_card ").forEach(employee => {
 
-            document.querySelectorAll(".employee, .emp-attendance, .employee_card ").forEach(employee => {
+                    const employeeName = employee
+                        .querySelector(".employee-info h3, .emp-name, .employee_avatar")
+                        .textContent.toLowerCase();
 
-                const employeeName = employee
-                    .querySelector(".employee-info h3, .emp-name, .employee_avatar")
-                    .textContent.toLowerCase();
+                    employee.style.display = employeeName.includes(searchValue)
+                        ? "flex"
+                        : "none";
 
-                employee.style.display = employeeName.includes(searchValue)
-                    ? "flex"
-                    : "none";
+                });
 
             });
-
-        });
+        }
     </script>
     <script>
         const ordersearch = document.getElementById("orderSearch");
+        if (ordersearch){
+            ordersearch.addEventListener("input", function () {
 
-        ordersearch.addEventListener("input", function () {
+                const orderitems = this.value.toLowerCase();
 
-            const orderitems = this.value.toLowerCase();
+                document.querySelectorAll(".order_card").forEach(order => {
 
-            document.querySelectorAll(".order_card").forEach(order => {
+                    const orderName = order
+                        .querySelector(".order_name")
+                        .textContent.toLowerCase();
 
-                const orderName = order
-                    .querySelector(".order_name")
-                    .textContent.toLowerCase();
+                    order.style.display = orderName.includes(orderitems)
+                        ? "flex"
+                        : "none";
 
-                order.style.display = orderName.includes(orderitems)
-                    ? "flex"
-                    : "none";
+                });
 
             });
-
-        });
+        }
     </script>
-    <script src="{%static 'js/attendance.js'%}"></script>
-    <script src="{%static 'js/salary_detail.js'%}"></script>
     <script>
         const photoInput = document.getElementById("id_photo");
         const photoPreview = document.getElementById("photo-preview");
+        if (photoInput && photoPreview){
+            photoInput.addEventListener("change", function() {
+                const file = this.files[0];
 
-        photoInput.addEventListener("change", function() {
-            const file = this.files[0];
-
-            if (file) {
-                photoPreview.src = URL.createObjectURL(file);
-            }
-        });
+                if (file) {
+                    photoPreview.src = URL.createObjectURL(file);
+                }
+            });
+        }
     </script>
+    {%block scripts%}
+    {%endblock%}
 </body>
 </html>

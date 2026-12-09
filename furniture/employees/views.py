@@ -16,7 +16,12 @@ def employee_create(request):
 
 def employee_detail(request, pk):
     employee = get_object_or_404(Employee,pk=pk)
-    return render(request, "employees/employee_detail.html",{'employee':employee})
+    total_orders = employee.orders.count()
+    context = {
+        "employee":employee,
+        "total_orders":total_orders,
+    }
+    return render(request, "employees/employee_detail.html", context)
 
 def employee_edit(request, pk):
     employee = get_object_or_404(Employee, pk=pk)

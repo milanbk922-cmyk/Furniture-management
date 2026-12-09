@@ -41,24 +41,24 @@
 </div>
 <section class="form-section">
     <h2>PERSONAL INFORMATION</h2>
-    <label for="phone"><p><b>Phone </b></p></label>
-    {{employee.phone}} <br>
-    <label for="address"><p><b>Address </b></p> </label>
-    {{employee.address}} 
+    <label for="phone"><b>Phone </b></label>
+    <p>{{employee.phone}}</p>
+    <label for="address"><b>Address </b></label>
+    <p>{{employee.address}}</p> 
 </section>
 <section class="form-section">
     <h2>Employement</h2>
     {% comment %} <label for="position"><p><b>Positiion </b></p> </label>
     carpenter<br> {% endcomment %}
-    <label for="salary"><p><b>Salary </b></p> </label>
-    Rs.{{employee.salary}} / Day<br>
-    <label for="joining-date"> <p><b>Joining Date </b></p> </label>
-    {{employee.joining_date}}
+    <label for="salary"><b>Salary </b></label>
+    <p>Rs.{{employee.salary}} / Day</p>
+    <label for="joining-date"> <b>Joining Date </b> </label>
+    <p>{{employee.joining_date}}</p>
 </section>
 <section class="form-section">
     <h2>Order</h2>
-    <label for="orders"><p><b>Total Orders </b></p></label>
-    <p>&nbsp&nbsp&nbsp12<p>
+    <label for="orders"><b>Total Orders </b></label>
+    <p>&nbsp&nbsp{{total_orders}} <p>
 </section>
 <button type="submit" name="edit_employee">
     <a href="{%url 'employee_edit' employee.pk %}" class="edit_button">
