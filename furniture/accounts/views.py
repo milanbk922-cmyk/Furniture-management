@@ -1,4 +1,5 @@
 from django.contrib.auth import authenticate, login 
+from django.contrib.auth import logout
 from django.shortcuts import render, redirect
 
 # Create your views here.
@@ -24,3 +25,10 @@ def owner_login(request):
                 'error':'Invalid username or password'
             })
     return render(request, 'accounts/login.html')
+
+def owner_logout(request):
+    if request.method == "POST":
+        logout(request)
+        return redirect('login')
+
+    return redirect('dashboard')

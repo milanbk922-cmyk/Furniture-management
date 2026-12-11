@@ -3,12 +3,15 @@ from django.contrib import messages
 from .forms import OrderForm
 from .models import Order
 from employees.models import Employee
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
+@login_required
 def order_list(request):
     orders = Order.objects.all().order_by("-order_date")
     return render(request, "orders/order.html", {"orders":orders})
 
+@login_required
 def order_create(request):
     form = OrderForm()
     employees = Employee.objects.all()
@@ -21,6 +24,7 @@ def order_create(request):
             print(form.errors)
     return render(request, "orders/order_form.html", {'form':form, 'employees':employees})
 
+@login_required
 def order_detail(request, pk):
     order = get_object_or_404(Order,pk=pk)
     if request.method == "POST" and "update_status" in request.POST:
@@ -43,6 +47,7 @@ def order_detail(request, pk):
                    "status_choices":Order._meta.get_field("status").choices,
                    })
 
+@login_required
 def order_edit(request, pk):
     order = get_object_or_404(Order, pk=pk)
     employees = Employee.objects.all()

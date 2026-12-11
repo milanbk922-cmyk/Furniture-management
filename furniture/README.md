@@ -1,6 +1,6 @@
 # 🪑 Furniture Management System
 
-A simple internal web-based management system for a furniture business.
+A internal web-based management system for a furniture business.
 
 The first version of this project is designed to help the business owner manage **employees and customer orders** in one place.
 
@@ -10,16 +10,18 @@ The first version of this project is designed to help the business owner manage 
 
 ## 🎯 Purpose
 
-The main purpose of this system is to replace manual record keeping with a simple digital system for managing:
+The main purpose of this system is to replace manual record keeping with a digital system for managing:
 
 * Employees
+* Employee Attendance
+* Monthly salary calculation with subtracting advances 
 * Customer orders
 * Order prices
 * Customer contact information
 * Order status
 * Order history
 
-The system will be designed to be simple, fast, and easy for the furniture business owner to use.
+The system will be designed to be convenient, fast, and easy for the furniture business owner to use.
 
 ---
 
@@ -55,6 +57,9 @@ Admin should be able to:
 * View employee details
 * Search employees
 * Mark employee as active/inactive
+* Mark Attendance
+* Add advances
+* Calculate monthly salary with paid/pending status
 
 ---
 

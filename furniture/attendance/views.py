@@ -14,7 +14,10 @@ from .models import MonthlySalary
 from .services import calculate_employee_salary
 
 from .models import Employee, Attendance, EmployeeMoneyTaken
+
+from django.contrib.auth.decorators import login_required
 # Create your views here.
+@login_required
 def attendance(request):
     selected_date = request.GET.get('date')
     if selected_date:
@@ -65,6 +68,7 @@ def attendance(request):
         'selected_date':selected_date,
     })
 
+@login_required
 @require_POST
 def save_attendance(request):
     selected_date = parse_date(request.POST.get('date'))
@@ -86,6 +90,7 @@ def save_attendance(request):
                 )
     return redirect(f'/sidebar/attendance/?date={selected_date}')
 
+@login_required
 @require_POST
 def save_employee_money(request):
     selected_date = parse_date(request.POST.get('date', ''))
@@ -119,6 +124,7 @@ def save_employee_money(request):
 
     return redirect(f'/sidebar/attendance/?date={selected_date}')
 
+@login_required
 def monthly_salary_list(request):
     today = timezone.localdate()
 
@@ -189,6 +195,7 @@ def monthly_salary_list(request):
     }
     return render(request, 'attendances/monthlysalary.html', context)
 
+@login_required
 def salary_detail(request,pk):
     employee = get_object_or_404(Employee,pk=pk)
     today = timezone.localdate()

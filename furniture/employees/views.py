@@ -1,11 +1,14 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .forms import EmployeeForm
 from .models import Employee
+from django.contrib.auth.decorators import login_required
 # Create your views here.
+@login_required
 def employee_list(request):
     employees = Employee.objects.all().order_by("-status","-joining_date")
     return render(request, "employees/employee.html", {"employees":employees})
 
+@login_required
 def employee_create(request):
     form = EmployeeForm()
     if request.method == 'POST':
@@ -14,6 +17,7 @@ def employee_create(request):
             form.save()
     return render(request, "employees/employee_form.html", {'form':form})
 
+@login_required
 def employee_detail(request, pk):
     employee = get_object_or_404(Employee,pk=pk)
     total_orders = employee.orders.count()
@@ -23,6 +27,7 @@ def employee_detail(request, pk):
     }
     return render(request, "employees/employee_detail.html", context)
 
+@login_required
 def employee_edit(request, pk):
     employee = get_object_or_404(Employee, pk=pk)
     if request.method == 'POST':

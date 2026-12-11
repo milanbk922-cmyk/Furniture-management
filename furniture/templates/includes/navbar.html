@@ -8,5 +8,11 @@
     </div>
     <div class= "nav2">Furniture Manager</div>
     <div class= "nav3">
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout">
+                <i class="fa-sharp fa-solid fa-arrow-right-from-bracket"></i>
+            </button>
+        </form>
     </div>
 </div>

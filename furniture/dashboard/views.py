@@ -3,8 +3,10 @@ from django.http import HttpResponse
 from employees.models import Employee
 from orders.models import Order
 
-# Create your views here.
+from django.contrib.auth.decorators import login_required
 
+# Create your views here.
+@login_required
 def dashboard_view(request):
     orders=Order.objects.all()
     total_order_value = sum(

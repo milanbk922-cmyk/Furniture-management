@@ -36,10 +36,13 @@ textarea {
     background-color:#223754;
     color:white;
 }
-.bell {
+.logout {
     font-size: 22px;
     cursor: pointer;
     display: inline-block;
+    background: none;
+    color: white;
+    border: none;
     transition: transform 0.2s ease;
 }
 
@@ -742,7 +745,7 @@ button[name="edit_employee"]{
     border-radius: 6px;
     background-color: white;
     display:flex;
-    justify-content:flex-start;
+    justify-content:space-between;
 }    
 .emp-name{
     width:60%;
