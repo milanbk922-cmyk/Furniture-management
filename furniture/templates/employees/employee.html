@@ -5,7 +5,7 @@
 <header class="empnav">
         <div class= "nav1">
             <a href="{%url 'dashboard'%}" class="section" >
-            <span style="font-size: 20px; color:white">
+            <span style="font-size: 20px; color:white; padding-left:15px;">
                 <i class="fa-solid fa-arrow-left"></i>
             </span>
             </a>
@@ -53,7 +53,13 @@
         </a>
         <br>
         {%empty%}
-        No employees found
+        <p style="
+        margin : 10px 5px;
+        display: flex;
+        justify-content: center;
+        color:grey">
+            No employees found
+        </p>
         {%endfor%}
     </div>
     <br>

@@ -3,7 +3,7 @@
 {%load nepali_filters%}
 {%block content%}
 <br>
-<strong style="font-weight:600;font-size:20px">Welcome Back, Admin!</strong>
+<strong style="font-weight:600;font-size:20px">Welcome Back, Bishwokarma Kasta Furniture!</strong>
 <p>Here's what's happening with your furniture bussiness.</p>
 
 <div class="stats-grid">
@@ -91,7 +91,9 @@
         <div>{{order.order_date|date:"M d, Y"}}</div>
     </div>
     {%empty%}
-    No orders found. Add your first order to see it here.
+    <p style="color:grey">
+        No orders found. Add your first order to see it here.
+    </p>
     {%endfor%}
 </div>
 <br>
